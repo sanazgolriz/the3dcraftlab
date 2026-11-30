@@ -24,12 +24,11 @@
      role="region"
      aria-label="Explore the enchanted forest">
 
-    <main id="enchanted-forest">
-<div id="forest-background" aria-hidden="true"></div>
-        </div>
+<main id="enchanted-forest">
 
-        <div id="magical-particles" aria-hidden="true"></div>
+    <div id="forest-background" aria-hidden="true"></div>
 
+    <div id="magical-particles" aria-hidden="true"></div>
 
     <h1 class="sr-only">The 3D Craft Lab</h1>
 
@@ -85,10 +84,18 @@
 
 <details id="contact-owl">
 
-    <summary class="owl-trigger">
-        <span class="owl-icon">🦉</span>
-        <span class="owl-sign">Contact Us</span>
-    </summary>
+<summary class="owl-trigger"
+         aria-label="Contact Us"
+         title="Contact Us">
+
+    <img
+        id="messenger-owl"
+        src="assets/characters/owl/owl.png"
+        alt="Messenger owl holding a letter"
+        draggable="false"
+    >
+
+</summary>
 
     <div class="contact-letter">
 

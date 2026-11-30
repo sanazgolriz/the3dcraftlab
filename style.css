@@ -547,15 +547,6 @@ body {
     }
 }
 
-/* Magical messenger owl */
-
-#contact-owl {
-    position: absolute;
-    bottom: 12%;
-    left: 6%;
-    pointer-events: auto;
-    z-index: 2;
-}
 
 .owl-trigger {
     display: flex;
@@ -1322,7 +1313,7 @@ body {
 
 /* Living woodland fairy — layered alpha videos */
 #social-fairy {
-    width: clamp(150px, 20vw, 230px);
+    width: clamp(190px, 25vw, 285px);
     aspect-ratio: 1 / 1;
     display: block;
     isolation: isolate;
@@ -1411,4 +1402,87 @@ body {
 #enchanted-forest {
     aspect-ratio: 16 / 9;
     width: max(600px, 104vw, 184.889svh);
+}
+
+/* =================================
+   ENCHANTED MESSENGER OWL
+   ================================= */
+
+/* Keep artwork aligned with world coordinates */
+#forest-background,
+#forest-background::before {
+    background-size: 100% 100%;
+}
+
+/* Anchor owl to wooden signpost */
+/* Anchor owl to wooden signpost */
+
+#contact-owl {
+    position: absolute;
+
+    left: 17%;
+    top: 47.4%;
+
+    bottom: auto;
+    right: auto;
+
+    width: 6.5%;
+
+    transform: translate(-50%, -98%);
+
+    pointer-events: auto;
+    z-index: 2;
+}
+
+/* Clickable owl */
+.owl-trigger {
+    display: block;
+    width: 100%;
+    cursor: pointer;
+    list-style: none;
+}
+
+.owl-trigger::-webkit-details-marker {
+    display: none;
+}
+
+/* Transparent owl artwork */
+#messenger-owl {
+    display: block;
+
+    width: 100%;
+    height: auto;
+
+    user-select: none;
+    pointer-events: none;
+
+    filter: drop-shadow(
+        0 2px 3px rgba(0, 0, 0, 0.3)
+    );
+
+    transition: filter 0.4s ease;
+}
+
+/* Gentle glow on hover */
+.owl-trigger:hover #messenger-owl {
+    filter: drop-shadow(
+        0 0 8px rgba(255, 211, 110, 0.65)
+    );
+}
+
+/* Natural nighttime appearance */
+.night-mode #messenger-owl {
+    filter:
+        brightness(0.85)
+        saturate(0.90)
+        drop-shadow(0 2px 4px rgba(0, 0, 0, 0.4));
+}
+
+/* Open contact letter beneath the owl */
+#contact-owl .contact-letter {
+    top: calc(100% + 12px);
+    bottom: auto;
+    left: 50%;
+
+    transform: translateX(-50%);
 }
