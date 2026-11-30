@@ -1359,3 +1359,56 @@ body {
     #social-fairy .fairy-video { display: none; transition: none; }
     #social-fairy #social-fairy-image { opacity: 1 !important; transition: none; }
 }
+
+/* =================================
+   TEMPORARY EXPANDED FOREST TEST
+   ================================= */
+
+/* Hide original background videos */
+#day-forest-video,
+#night-forest-video {
+    display: none !important;
+}
+
+/* Expanded daytime forest */
+#forest-background,
+.night-mode #forest-background {
+    background-image: url("assets/backgrounds/day-forest-expanded.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    filter: none;
+}
+
+/* Expanded nighttime forest */
+#forest-background::before {
+    content: "";
+    display: block;
+    position: absolute;
+    inset: 0;
+
+    background-image: url("assets/backgrounds/night-forest-expanded.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    opacity: 0;
+    transition: opacity 5s ease-in-out;
+    pointer-events: none;
+}
+
+/* Automatic nighttime transition */
+.night-mode #forest-background::before {
+    opacity: 1;
+}
+
+/* Disable blurry surrounding canvas */
+#forest-ambient {
+    display: none !important;
+}
+
+/* New forest aspect ratio */
+#enchanted-forest {
+    aspect-ratio: 16 / 9;
+    width: max(600px, 104vw, 184.889svh);
+}

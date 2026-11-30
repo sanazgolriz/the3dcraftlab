@@ -479,25 +479,22 @@ if (forestViewport && forestWorld) {
     let ambientFrame = 0;
 
     // Calculate original forest dimensions
-
-    function getBaseWidth() {
-
-        return Math.max(
-            600,
-            forestViewport.clientWidth * 1.04,
-            forestViewport.clientHeight * 4 / 3 * 1.04
-        );
-    }
+function getBaseWidth() {
+    return Math.max(
+        600,
+        forestViewport.clientWidth * 1.04,
+        forestViewport.clientHeight * 16 / 9 * 1.04
+    );
+}
 
     // Calculate the minimum zoom for each device
 
-    function getMinZoom() {
-
-        return Math.min(
-            forestViewport.clientWidth,
-            forestViewport.clientHeight * 4 / 3
-        ) / getBaseWidth();
-    }
+function getMinZoom() {
+    return Math.max(
+        forestViewport.clientWidth,
+        forestViewport.clientHeight * 16 / 9
+    ) / getBaseWidth();
+}
 
     // Fill unused screen space using our videos
 
