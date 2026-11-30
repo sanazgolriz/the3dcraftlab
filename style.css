@@ -661,7 +661,7 @@ body {
             rgba(11, 33, 24, 0.65),
             rgba(11, 33, 24, 0.90)
         ),
-        url("assets/backgrounds/day-forest.jpg");
+       url("assets/backgrounds/day-forest-expanded.png");
 
     background-size: cover;
     background-position: center;

@@ -498,45 +498,10 @@ function getMinZoom() {
 
     // Fill unused screen space using our videos
 
-    function paintAmbient() {
-
-        ambientFrame = 0;
-
-        if (ambient.hidden) return;
-
-        ctx.globalAlpha = 1;
-        ctx.fillStyle = "#294D35";
-
-        ctx.fillRect(
-            0, 0, ambient.width, ambient.height
-        );
-
-        if (day.readyState >= 2) {
-
-            ctx.drawImage(
-                day, 0, 0,
-                ambient.width,
-                ambient.height
-            );
-        }
-
-        if (night.readyState >= 2) {
-
-            ctx.globalAlpha =
-                Number(getComputedStyle(night).opacity);
-
-            ctx.drawImage(
-                night, 0, 0,
-                ambient.width,
-                ambient.height
-            );
-        }
-
-        ctx.globalAlpha = 1;
-
-        ambientFrame =
-            requestAnimationFrame(paintAmbient);
-    }
+function paintAmbient() {
+    ambient.hidden = true;
+    ambientFrame = 0;
+}
 
     // Resize the entire forest
 
