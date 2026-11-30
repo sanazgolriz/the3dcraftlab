@@ -1,0 +1,174 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>The 3D Craft Lab | Enchanted Studio</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Enchanted forest environment -->
+     <canvas id="forest-ambient"
+        width="240"
+        height="180"
+        aria-hidden="true"
+        hidden>
+</canvas>
+    <div id="forest-viewport"
+     tabindex="0"
+     role="region"
+     aria-label="Explore the enchanted forest">
+
+    <main id="enchanted-forest">
+
+        <div id="forest-background" aria-hidden="true">
+
+            <video id="day-forest-video"
+                autoplay muted loop playsinline>
+                <source src="assets/backgrounds/day-forest.mp4"
+                        type="video/mp4">
+            </video>
+
+            <video id="night-forest-video"
+                autoplay muted loop playsinline>
+                <source src="assets/backgrounds/night-forest.mp4"
+                        type="video/mp4">
+            </video>
+
+        </div>
+
+        <div id="magical-particles" aria-hidden="true"></div>
+
+
+    <h1 class="sr-only">The 3D Craft Lab</h1>
+
+
+        <div id="forest-creatures">
+            <div id="social-fairy" role="button" tabindex="0" aria-controls="social-popup" aria-expanded="false" aria-label="Socials — open Instagram and YouTube">
+                <img
+                    id="social-fairy-image"
+                    class="fairy-art"
+                    src="assets/characters/social-fairy/fairy-fly-01.png"
+                    alt="Socials"
+                />
+                <video class="fairy-art fairy-video" data-clip="flyRight"
+                    src="assets/characters/social-fairy/fairy-fly-right.webm"
+                    muted playsinline preload="auto" aria-hidden="true"></video>
+                <video class="fairy-art fairy-video" data-clip="flyLeft"
+                    src="assets/characters/social-fairy/fairy-fly-left.webm"
+                    muted playsinline preload="metadata" aria-hidden="true"></video>
+                <video class="fairy-art fairy-video" data-clip="turnRightToLeft"
+                    src="assets/characters/social-fairy/fairy-turn-right-to-left.webm"
+                    muted playsinline preload="metadata" aria-hidden="true"></video>
+                <video class="fairy-art fairy-video" data-clip="turnLeftToRight"
+                    src="assets/characters/social-fairy/fairy-turn-left-to-right.webm"
+                    muted playsinline preload="metadata" aria-hidden="true"></video>
+                <video class="fairy-art fairy-video" data-clip="greetRight"
+                    src="assets/characters/social-fairy/fairy-greet-right.webm"
+                    muted playsinline preload="metadata" aria-hidden="true"></video>
+                <video class="fairy-art fairy-video" data-clip="greetLeft"
+                    src="assets/characters/social-fairy/fairy-greet-left.webm"
+                    muted playsinline preload="metadata" aria-hidden="true"></video>
+                <video class="fairy-art fairy-video" data-clip="hoverRight"
+                    src="assets/characters/social-fairy/fairy-hover-right.webm"
+                    muted playsinline preload="metadata" aria-hidden="true"></video>
+                <video class="fairy-art fairy-video" data-clip="hoverLeft"
+                    src="assets/characters/social-fairy/fairy-hover-left.webm"
+                    muted playsinline preload="metadata" aria-hidden="true"></video>
+            </div>
+        </div>
+
+        
+    <nav id="forest-navigation" aria-label="Main navigation">
+
+        <a id="shop-entrance"
+        href="https://www.etsy.com/shop/The3DCraftLab"
+        target="_blank"
+        rel="noopener noreferrer">
+
+            <span class="shop-decoration">✦ ❧ ✦</span>
+            <span class="shop-title">The Enchanted Shop</span>
+            <span class="shop-subtitle">Discover our creations</span>
+
+        </a>
+
+<details id="contact-owl">
+
+    <summary class="owl-trigger">
+        <span class="owl-icon">🦉</span>
+        <span class="owl-sign">Contact Us</span>
+    </summary>
+
+    <div class="contact-letter">
+
+        <span class="letter-decoration">✦ ❧ ✦</span>
+
+        <h2>A Little Letter of Magic</h2>
+
+        <p>
+            Have something special in mind?
+            Let's bring your imagination to life!
+        </p>
+
+        <a class="contact-email"
+           href="mailto:3didbadge@gmail.com?subject=Custom%20Design%20Inquiry">
+            Send me a message ✉
+        </a>
+
+    </div>
+
+</details>
+
+<a id="gallery-entrance" href="gallery.html">
+
+    <span class="treasure-icon">🧰</span>
+
+    <span class="treasure-sign">
+        The Enchanted Gallery
+    </span>
+
+    <span class="treasure-subtitle">
+        Discover our treasures
+    </span>
+
+</a>
+
+    </nav>
+
+
+        <nav id="social-popup" aria-label="Social media links" hidden>
+            <a class="social-plank" href="https://instagram.com/the3dcraftlab" target="_blank" rel="noopener noreferrer"><span>Instagram</span></a>
+            <a class="social-plank" href="#" target="_blank" rel="noopener noreferrer"><span>YouTube</span></a>
+        </nav>
+
+        <div id="cursor-fairy" aria-hidden="true"></div>
+
+        </main>
+</div>
+<!-- Enchanted forest zoom controls -->
+
+<div id="forest-zoom-controls">
+    <button id="forest-zoom-in"
+            aria-label="Zoom in"
+            title="Zoom in">+</button>
+
+    <button id="forest-zoom-out"
+            aria-label="Zoom out"
+            title="Zoom out">−</button>
+    <button id="forest-fit-all"
+        type="button"
+        aria-label="Fit entire forest"
+        title="Fit entire forest">⤢</button>
+    <button id="forest-reset"
+            aria-label="Reset forest view"
+            title="Reset view">↻</button>
+</div>
+    <script src="script.js"></script>
+
+</body>
+</html>
