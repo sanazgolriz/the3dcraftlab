@@ -1421,7 +1421,7 @@ body {
     position: absolute;
 
     left: 17%;
-    top: 47.4%;
+    top: 48.7%;
 
     bottom: auto;
     right: auto;
@@ -1449,7 +1449,9 @@ body {
 /* Transparent owl artwork */
 #messenger-owl {
     display: block;
-
+    background: transparent;
+    object-fit: contain;
+    object-position: bottom center;
     width: 100%;
     height: auto;
 
