@@ -28,6 +28,171 @@
 
     <div id="forest-background" aria-hidden="true"></div>
 
+<!-- =================================
+     LIVING ENCHANTED WATERFALL
+     ================================= -->
+
+<svg
+    id="forest-waterfalls"
+    viewBox="0 0 1672 941"
+    preserveAspectRatio="none"
+    aria-hidden="true"
+    xmlns="http://www.w3.org/2000/svg"
+>
+
+    <defs>
+
+        <!-- Soft, luminous water streaks -->
+        <linearGradient id="wf-streak"
+                        x1="0%" y1="0%"
+                        x2="0%" y2="100%">
+
+            <stop offset="0%"
+                  stop-color="#DDF5FF"
+                  stop-opacity="0"/>
+
+            <stop offset="40%"
+                  stop-color="#FFFFFF"
+                  stop-opacity="0.85"/>
+
+            <stop offset="75%"
+                  stop-color="#C4E8FF"
+                  stop-opacity="0.4"/>
+
+            <stop offset="100%"
+                  stop-color="#DDF5FF"
+                  stop-opacity="0"/>
+
+        </linearGradient>
+
+        <!-- Continuously falling water -->
+        <pattern
+            id="wf-flow"
+            width="18"
+            height="32"
+            patternUnits="userSpaceOnUse"
+        >
+
+            <rect x="1" y="2"
+                  width="1.5" height="24"
+                  rx="0.75"
+                  fill="url(#wf-streak)"/>
+
+            <rect x="6" y="12"
+                  width="2" height="18"
+                  rx="1"
+                  fill="url(#wf-streak)"/>
+
+            <rect x="11" y="0"
+                  width="1" height="20"
+                  rx="0.5"
+                  fill="url(#wf-streak)"/>
+
+            <rect x="15" y="8"
+                  width="1.5" height="22"
+                  rx="0.75"
+                  fill="url(#wf-streak)"/>
+
+            <animateTransform
+                attributeName="patternTransform"
+                type="translate"
+                from="0 0"
+                to="0 32"
+                dur="0.9s"
+                repeatCount="indefinite"
+            />
+
+        </pattern>
+
+        <!-- Softer waterfall mist -->
+        <radialGradient id="wf-mist-gradient">
+
+            <stop offset="0%"
+                  stop-color="#E9F8FF"
+                  stop-opacity="0.65"/>
+
+            <stop offset="50%"
+                  stop-color="#DDF5FF"
+                  stop-opacity="0.25"/>
+
+            <stop offset="100%"
+                  stop-color="#DDF5FF"
+                  stop-opacity="0"/>
+
+        </radialGradient>
+
+    </defs>
+
+    <!-- Upper waterfall -->
+    <path
+        class="wf-cascade"
+        d="M 310 380
+           Q 333 373 357 377
+           L 355 400
+           Q 332 405 308 399 Z"
+        fill="url(#wf-flow)"
+    />
+
+    <!-- Main middle waterfall -->
+    <path
+        class="wf-cascade"
+        d="M 320 415
+           Q 343 409 363 416
+           L 365 452
+           Q 341 460 319 451 Z"
+        fill="url(#wf-flow)"
+    />
+
+    <!-- Smaller right-hand cascade -->
+    <path
+        class="wf-cascade"
+        d="M 394 416
+           Q 402 412 412 417
+           L 422 440
+           L 403 443 Z"
+        fill="url(#wf-flow)"
+    />
+
+    <!-- Small secondary right-hand cascade -->
+    <path
+        class="wf-cascade"
+        d="M 413 447
+           Q 423 443 432 448
+           L 439 456
+           L 416 457 Z"
+        fill="url(#wf-flow)"
+    />
+
+    <!-- Lower waterfall -->
+    <path
+        class="wf-cascade"
+        d="M 329 466
+           Q 347 461 366 466
+           L 369 489
+           Q 348 494 327 489 Z"
+        fill="url(#wf-flow)"
+    />
+
+    <!-- Gentle mist at the base of each tier -->
+    <g class="wf-mist"
+       fill="url(#wf-mist-gradient)">
+
+        <ellipse cx="333" cy="402"
+                 rx="29" ry="5"/>
+
+        <ellipse cx="342" cy="456"
+                 rx="31" ry="6"/>
+
+        <ellipse cx="413" cy="443"
+                 rx="12" ry="4"/>
+
+        <ellipse cx="348" cy="491"
+                 rx="26" ry="5"/>
+
+    </g>
+
+</svg>
+
     <div id="magical-particles" aria-hidden="true"></div>
 
     <h1 class="sr-only">The 3D Craft Lab</h1>

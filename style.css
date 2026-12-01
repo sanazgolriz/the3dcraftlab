@@ -1531,3 +1531,93 @@ body {
     transform: translateY(0.5%) scale(1.01);
     transform-origin: 50% 95.5%;
 }
+
+/* =================================
+   LIVING ENCHANTED WATERFALL
+   ================================= */
+
+#forest-waterfalls {
+
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    display: block;
+    overflow: hidden;
+
+    z-index: 0;
+
+    pointer-events: none;
+    user-select: none;
+
+    opacity: 0.75;
+
+    transition: opacity 5s ease-in-out;
+}
+
+/* Flowing water highlights */
+
+.wf-cascade {
+
+    opacity: 0.65;
+
+    filter: blur(0.45px);
+
+}
+
+/* Soft mist above the water */
+
+.wf-mist {
+
+    opacity: 0.45;
+
+    filter: blur(1.2px);
+
+    animation: waterfallMist 3.5s
+               ease-in-out infinite;
+
+}
+
+@keyframes waterfallMist {
+
+    0%, 100% {
+        opacity: 0.25;
+    }
+
+    50% {
+        opacity: 0.6;
+    }
+
+}
+
+/* Moonlit waterfall appearance */
+
+.night-mode #forest-waterfalls {
+
+    opacity: 0.60;
+
+}
+
+.night-mode .wf-cascade {
+
+    opacity: 0.55;
+
+}
+
+.night-mode .wf-mist {
+
+    opacity: 0.30;
+
+}
+
+/* Accessibility and reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+
+    #forest-waterfalls {
+        display: none;
+    }
+
+}
