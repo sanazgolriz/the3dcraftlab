@@ -231,7 +231,13 @@ document.addEventListener("pointermove", (event) => {
         const seconds=clamp(Math.hypot(endX-x,endY-y)/random(28,40),9,19);
         path={x0:x,y0:y,x1:x+(endX-x)*.30,y1:c1y,
             x2:x+(endX-x)*.70,y2:c2y,x3:endX,y3:endY,
-            duration:seconds*1000,elapsed:0};
+            duration: seconds * 1000,
+elapsed: 0,
+
+speedMultiplier: 1,
+targetSpeed: random(0.65, 1.55),
+speedChangeIn: random(1500, 3500)
+};
         return true;
     }
     function startFlight() {
@@ -328,7 +334,24 @@ document.addEventListener("pointermove", (event) => {
                 // Stay in this direction's hover loop until the menu closes.
             } else if (mode==='flight' && path && !(focused && fairy.matches(":focus-visible"))) {
                 const oldX=x,oldY=y;
-                path.elapsed+=dt;
+                // Randomly change fairy flight speed
+path.speedChangeIn -= dt;
+
+if (path.speedChangeIn <= 0) {
+
+    path.targetSpeed = random(0.65, 1.55);
+
+    path.speedChangeIn = random(1500, 3500);
+
+}
+
+// Smooth acceleration and deceleration
+path.speedMultiplier +=
+    (path.targetSpeed - path.speedMultiplier) *
+    (1 - Math.exp(-dt / 850));
+
+// Apply variable flight speed
+path.elapsed += dt * path.speedMultiplier;
                 const t=smooth(clamp(path.elapsed/path.duration,0,1)), u=1-t;
                 x=u*u*u*path.x0+3*u*u*t*path.x1+3*u*t*t*path.x2+t*t*t*path.x3;
                 y=u*u*u*path.y0+3*u*u*t*path.y1+3*u*t*t*path.y2+t*t*t*path.y3;
@@ -800,3 +823,123 @@ function paintAmbient() {
 
     resetForestView();
 }
+
+// =================================
+// LIVING MESSENGER OWL
+// =================================
+
+// =================================
+// LIVING MESSENGER OWL — 3 ANIMATIONS
+// =================================
+
+(() => {
+
+    const stand = document.getElementById("owl-stand");
+    const headturn = document.getElementById("owl-headturn");
+    const headspin = document.getElementById("owl-full-headspin");
+
+    if (!stand || !headturn || !headspin) return;
+
+    let completedLoops = 0;
+
+    // BEHAVIOUR SETTINGS
+    const MIN_IDLE_LOOPS = 2;
+    const MAX_IDLE_LOOPS = 4;
+    const FULL_SPIN_CHANCE = 0.30;
+
+    function randomLoopCount() {
+        return Math.floor(
+            Math.random() *
+            (MAX_IDLE_LOOPS - MIN_IDLE_LOOPS + 1)
+        ) + MIN_IDLE_LOOPS;
+    }
+
+    let targetLoops = randomLoopCount();
+
+    // Randomly select an expressive animation
+    function chooseAnimation() {
+
+        return Math.random() < FULL_SPIN_CHANCE
+            ? headspin
+            : headturn;
+
+    }
+
+    // Smooth transition between animations
+    async function playOwlAnimation(next, previous) {
+
+        try {
+
+            next.currentTime = 0;
+
+            await next.play();
+
+            next.classList.add("is-active");
+
+            if (previous !== next) {
+                previous.classList.remove("is-active");
+                previous.pause();
+            }
+
+            return true;
+
+        } catch (error) {
+
+            console.warn("Owl animation unavailable:", error);
+
+            return false;
+
+        }
+
+    }
+
+    // Standing animation finishes
+    stand.addEventListener("ended", async () => {
+
+        completedLoops++;
+
+        if (completedLoops >= targetLoops) {
+
+            const nextAnimation = chooseAnimation();
+
+            const started = await playOwlAnimation(
+                nextAnimation,
+                stand
+            );
+
+            if (!started) {
+                completedLoops = 0;
+                targetLoops = randomLoopCount();
+                await playOwlAnimation(stand, stand);
+            }
+
+        } else {
+
+            await playOwlAnimation(stand, stand);
+
+        }
+
+    });
+
+    // Return to standing after any special animation
+    async function returnToStanding(previous) {
+
+        completedLoops = 0;
+        targetLoops = randomLoopCount();
+
+        await playOwlAnimation(stand, previous);
+
+    }
+
+    headturn.addEventListener("ended", () => {
+        returnToStanding(headturn);
+    });
+
+    headspin.addEventListener("ended", () => {
+        returnToStanding(headspin);
+    });
+
+    // Start the owl
+    stand.play().catch(() => {});
+
+})();
