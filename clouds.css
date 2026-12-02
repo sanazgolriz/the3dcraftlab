@@ -13,11 +13,11 @@
     -webkit-mask-repeat: no-repeat;
     mask-repeat: no-repeat;
     mask-mode: alpha;
-    opacity: var(--cloud-day-opacity, .58);
+    opacity: var(--cloud-day-opacity, .68);
     transition: opacity 5s ease, filter 5s ease;
 }
 .night-mode #living-clouds {
-    opacity: var(--cloud-night-opacity, .46);
+    opacity: var(--cloud-night-opacity, .68);
     filter: brightness(.72) saturate(.82) sepia(.12) hue-rotate(168deg);
 }
 #living-clouds .cloud-track {
