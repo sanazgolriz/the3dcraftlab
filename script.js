@@ -487,7 +487,7 @@ if (forestViewport && forestWorld) {
 
     const maxZoom = 3;
     const pointers = new Map();
-
+    let pondGesture = false;
     const ambient =
         document.getElementById("forest-ambient");
 
@@ -659,7 +659,21 @@ function paintAmbient() {
         )) return;
 
         event.preventDefault();
+    // Distinguish pond interaction from forest dragging
 
+    if (pointers.size === 0) {
+
+        pondGesture = Boolean(
+            window.forestPondPoint?.(event)
+        );
+
+    } else {
+
+        // Allow two-finger pinch zoom
+
+        pondGesture = false;
+
+    }
         pointers.set(
             event.pointerId,
             pointerPosition(event)
@@ -692,10 +706,14 @@ function paintAmbient() {
 
         const current =
             Array.from(pointers.values());
+// Single-pointer dragging
 
-        // Single-pointer dragging
+if (current.length === 1) {
 
-        if (current.length === 1) {
+    // Let visitors play with the pond
+    // without moving the entire forest
+
+    if (pondGesture) return;
 
             forestViewport.scrollLeft -=
                 current[0].x - previous[0].x;
@@ -943,3 +961,7 @@ function paintAmbient() {
     stand.play().catch(() => {});
 
 })();
+
+// =================================
+// INTERACTIVE ENCHANTED POND
+// =================================

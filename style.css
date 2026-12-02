@@ -1621,3 +1621,326 @@ body {
     }
 
 }
+
+/* =================================
+   INTERACTIVE ENCHANTED POND
+   ================================= */
+
+#pond-ripples {
+
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    display: block;
+    overflow: hidden;
+
+    z-index: 1;
+
+    pointer-events: none;
+    user-select: none;
+
+}
+
+/* Delicate water ripple highlights */
+
+.pond-ripple-ring {
+
+    fill: none;
+
+    stroke: rgba(225, 250, 255, 0.85);
+    stroke-width: 0.85;
+
+    transform-box: fill-box;
+    transform-origin: center;
+
+    filter: drop-shadow(
+        0 0.7px 0 rgba(10, 45, 55, 0.6)
+    );
+
+    animation: pondRipple
+               1.3s ease-out both;
+
+}
+
+/* Secondary expanding ripple */
+
+.pond-ripple-ring.secondary {
+
+    stroke-width: 0.55;
+
+    animation-delay: 0.14s;
+
+}
+
+/* Expand and dissolve naturally */
+
+@keyframes pondRipple {
+
+    0% {
+        transform: scale(0.05);
+        opacity: 0;
+    }
+
+    12% {
+        opacity: 0.8;
+    }
+
+    40% {
+        opacity: 0.55;
+    }
+
+    75% {
+        opacity: 0.25;
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 0;
+    }
+
+}
+
+/* Softer moonlit ripples */
+
+.night-mode .pond-ripple-ring {
+
+    stroke: rgba(180, 225, 255, 0.75);
+
+    filter: drop-shadow(
+        0 0 1px rgba(130, 210, 255, 0.4)
+    );
+
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    #pond-ripples {
+        display: none;
+    }
+
+}
+
+/* =================================
+   NATURAL DIMENSIONAL WATER RIPPLES
+   ================================= */
+
+#pond-ripples {
+    --wave-highlight: rgba(89, 155, 135, 0.75);
+    --wave-body: rgba(34, 120, 101, 0.55);
+    --wave-shadow: rgba(5, 55, 48, 0.45);
+}
+}
+
+/* Animate each complete water wave */
+
+.pond-water-wave {
+
+    transform-box: fill-box;
+    transform-origin: center;
+
+    animation: naturalWaterRipple
+               1.5s cubic-bezier(0.15, 0.45, 0.3, 1)
+               both;
+
+}
+
+/* Dark depression beneath the wave */
+
+.pond-wave-trough {
+
+    fill: none;
+    stroke: var(--wave-shadow);
+    stroke-width: 4.5;
+
+    filter: blur(1.4px);
+
+}
+
+/* Thick translucent moving water */
+
+.pond-wave-body {
+
+    fill: none;
+    stroke: var(--wave-body);
+    stroke-width: 5.5;
+
+    filter: blur(1.2px);
+
+}
+
+/* Light catching the raised water surface */
+
+.pond-wave-crest {
+
+    fill: none;
+    stroke: var(--wave-highlight);
+    stroke-width: 2.2;
+
+    filter: blur(0.45px);
+
+}
+
+/* Natural expansion and dissipation */
+
+@keyframes naturalWaterRipple {
+
+    0% {
+        transform: scale(0.08);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 0.95;
+    }
+
+    30% {
+        opacity: 0.85;
+    }
+
+    60% {
+        opacity: 0.48;
+    }
+
+    85% {
+        opacity: 0.15;
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 0;
+    }
+
+}
+
+/* Cool, luminous moonlit water */
+
+.night-mode #pond-ripples {
+    --wave-highlight: rgba(65, 125, 145, 0.70);
+    --wave-body: rgba(25, 90, 115, 0.50);
+    --wave-shadow: rgba(3, 30, 48, 0.50);
+}
+
+/* =================================
+   SHIMMERING ENCHANTED WATER WAKE
+   ================================= */
+
+#pond-ripples {
+
+    --trail-shadow: rgba(5, 47, 46, 0.45);
+    --trail-body: rgba(55, 143, 123, 0.40);
+    --trail-sheen: rgba(139, 211, 190, 0.45);
+    --trail-glint: rgba(213, 248, 233, 0.72);
+
+}
+
+.pond-water-trail {
+
+    pointer-events: none;
+
+    animation: waterTrailDissolve
+               1.6s ease-out forwards;
+
+}
+
+.pond-water-trail path {
+
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+
+}
+
+/* Depth beneath the disturbed water */
+
+.water-trail-shadow {
+
+    stroke: var(--trail-shadow);
+    stroke-width: 9;
+
+    transform: translateY(1.4px);
+
+}
+
+/* Translucent turquoise water */
+
+.water-trail-body {
+
+    stroke: var(--trail-body);
+    stroke-width: 8;
+
+}
+
+/* Glossy reflection along the wake */
+
+.water-trail-sheen {
+
+    stroke: var(--trail-sheen);
+    stroke-width: 3.5;
+
+}
+
+/* Broken, dancing reflections */
+
+.water-trail-glint {
+
+    stroke: var(--trail-glint);
+    stroke-width: 1.8;
+
+    stroke-dasharray: 3 7 10 5 2 9;
+
+    animation: waterGlintFlow
+               1.3s linear infinite;
+
+}
+
+/* Gradual dissipation */
+
+@keyframes waterTrailDissolve {
+
+    0% {
+        opacity: 0.9;
+    }
+
+    20% {
+        opacity: 0.8;
+    }
+
+    50% {
+        opacity: 0.4;
+    }
+
+    100% {
+        opacity: 0;
+    }
+
+}
+
+/* Light dancing along the water */
+
+@keyframes waterGlintFlow {
+
+    from {
+        stroke-dashoffset: 0;
+    }
+
+    to {
+        stroke-dashoffset: -36;
+    }
+
+}
+
+/* Moonlit water reflections */
+
+.night-mode #pond-ripples {
+
+    --trail-shadow: rgba(3, 25, 45, 0.50);
+    --trail-body: rgba(30, 100, 140, 0.40);
+    --trail-sheen: rgba(100, 180, 210, 0.45);
+    --trail-glint: rgba(190, 230, 255, 0.65);
+
+}

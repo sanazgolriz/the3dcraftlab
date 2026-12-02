@@ -1,0 +1,20 @@
+/* The 3D Craft Lab — living pond */
+/* The shader is a child of the background, above its day/night layers. */
+#living-pond {
+    position: absolute;
+    left: 30%;
+    top: 60%;
+    width: 65%;
+    height: 36%;
+    display: block;
+    z-index: 3;
+    pointer-events: none;
+    user-select: none;
+}
+/* Disable the obsolete SVG water overlay if it is still in the HTML. */
+#pond-ripples { display: none !important; }
+/* The existing JavaScript handles dragging and two-finger zoom. */
+#forest-viewport { touch-action: none; }
+@media (prefers-reduced-motion: reduce) {
+    #living-pond { display: none; }
+}
