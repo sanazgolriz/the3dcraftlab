@@ -1,0 +1,58 @@
+/* The 3D Craft Lab — floating lilies. Coordinates follow the forest. */
+#living-lilies {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    isolation: isolate;
+}
+#living-lilies .floating-lily {
+    position: absolute;
+    display: block;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    cursor: pointer;
+    pointer-events: auto;
+    touch-action: none;
+    -webkit-tap-highlight-color: transparent;
+    transform: translate(-50%, calc(-1 * var(--lily-anchor))) rotate(var(--lily-angle, 0deg));
+    transform-origin: 50% var(--lily-anchor);
+    opacity: 0.9;
+    mix-blend-mode: normal;
+    filter: brightness(1.02) saturate(1.12) drop-shadow(0 1px 1px rgba(5,39,34,.32));
+    transition: filter 5s ease;
+}
+#living-lilies img {
+    position: absolute;
+    display: block;
+    width: 100%;
+    height: 100%;
+    inset: 0;
+    object-fit: fill;
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+/* The foreground flower and its leaf share one moving anchor. */
+#living-lilies .lily-flower .lily-art {
+    top: auto;
+    bottom: 0;
+    height: 40%;
+}
+#living-lilies .lily-flower .lily-bloom {
+    width: 65%;
+    height: 82%;
+    left: 17.5%;
+    top: 0;
+}
+.night-mode #living-lilies .floating-lily {
+    filter: brightness(.96) saturate(1.15) drop-shadow(0 1px 2px rgba(0,17,32,.48));
+}
+#living-lilies .floating-lily:focus-visible {
+    outline: 2px solid #e7d5a0;
+    outline-offset: 3px;
+}

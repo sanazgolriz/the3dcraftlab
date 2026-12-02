@@ -1,0 +1,11 @@
+/* Transparent fish texture; displayed directly only if WebGL is unavailable. */
+#living-fish {
+    position: absolute;
+    left: 30%;
+    top: 60%;
+    width: 65%;
+    height: 36%;
+    z-index: 0;
+    pointer-events: none;
+    user-select: none;
+}

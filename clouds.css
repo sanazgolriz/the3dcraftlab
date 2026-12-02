@@ -1,0 +1,50 @@
+/* Moving clouds: visual-only layer in the existing forest coordinate system. */
+#living-clouds {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    overflow: hidden;
+    pointer-events: none;
+    user-select: none;
+    -webkit-mask-image: url("assets/backgrounds/cloud/sky-mask.png");
+    mask-image: url("assets/backgrounds/cloud/sky-mask.png");
+    -webkit-mask-size: 100% 100%;
+    mask-size: 100% 100%;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    mask-mode: alpha;
+    opacity: var(--cloud-day-opacity, .58);
+    transition: opacity 5s ease, filter 5s ease;
+}
+.night-mode #living-clouds {
+    opacity: var(--cloud-night-opacity, .46);
+    filter: brightness(.72) saturate(.82) sepia(.12) hue-rotate(168deg);
+}
+#living-clouds .cloud-track {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    top: var(--cloud-top);
+    animation: forest-cloud-drift var(--cloud-duration) linear var(--cloud-delay) infinite;
+    will-change: transform;
+    pointer-events: none;
+}
+#living-clouds .cloud-track img {
+    display: block;
+    width: var(--cloud-width);
+    height: auto;
+    opacity: var(--cloud-opacity);
+    pointer-events: none;
+}
+@keyframes forest-cloud-drift {
+    from { transform: translateX(23%); }
+    to { transform: translateX(88%); }
+}
+#living-clouds.is-paused .cloud-track { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+    #living-clouds { display: none; }
+}
+/* Never show unmasked clouds in browsers without CSS mask support. */
+@supports not ((mask-image: url("x")) or (-webkit-mask-image: url("x"))) {
+    #living-clouds { display: none; }
+}

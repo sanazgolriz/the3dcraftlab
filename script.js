@@ -71,15 +71,65 @@ document.addEventListener("pointermove", (event) => {
             top: clamp((v.top - a.top)*sy, 0, area.clientHeight),
             bottom: clamp((v.bottom - a.top)*sy, 0, area.clientHeight) };
     }
-    function bounds() {
-        const w = area.clientWidth, h = area.clientHeight;
-        const fw = fairy.offsetWidth, fh = fairy.offsetHeight;
-        const left = Math.min(w * .055, Math.max(0, w-fw));
-        const right = Math.max(left, w * .945-fw);
-        const top = Math.min(h * .20, Math.max(0, h-fh));
-        const bottom = Math.max(top, Math.min(h * .76-fh, h-fh));
-        return {left, right, top, bottom};
+  
+function bounds() {
+
+    const w = area.clientWidth;
+    const h = area.clientHeight;
+
+    const fw = fairy.offsetWidth;
+    const fh = fairy.offsetHeight;
+
+    let left = Math.min(
+        w * .055,
+        Math.max(0, w - fw)
+    );
+
+    const right = Math.max(
+        left, w * .945 - fw
+    );
+
+    const top = Math.min(
+        h * .20,
+        Math.max(0, h - fh)
+    );
+
+    const bottom = Math.max(
+        top,
+        Math.min(h * .76 - fh, h - fh)
+    );
+
+    // Protect the messenger owl from overlapping
+    // fairy flight paths.
+
+    const owl = document.getElementById(
+        "messenger-owl"
+    );
+
+    if (owl) {
+
+        const owlRect = owl.getBoundingClientRect();
+        const areaRect = area.getBoundingClientRect();
+
+        const scale = w / Math.max(areaRect.width, 1);
+
+        const owlRight =
+            (owlRect.right - areaRect.left) * scale;
+
+        // Extra breathing room around the owl
+        const clearance = w * 0.015;
+
+        left = Math.min(
+            right,
+            Math.max(left, owlRight + clearance)
+        );
+
     }
+
+    return { left, right, top, bottom };
+
+}
+
     function place() {
         const b = bounds();
         x = clamp(x,b.left,b.right); y = clamp(y,b.top,b.bottom);

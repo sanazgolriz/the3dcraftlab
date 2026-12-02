@@ -16,11 +16,9 @@
     canvas.style.visibility = "hidden";
     background.appendChild(canvas);
 
-    // Same shoreline and lily cutouts as the successful prototype.
+    // Preserve the shoreline; the lilies now float independently.
     const path = "M 321 389 Q 345 377 380 372 Q 432 365 475 359 Q 552 351 640 350 Q 675 348 704 355 Q 754 358 803 370 Q 852 373 900 382 Q 927 384 933 399 L 933 420 Q 915 421 901 429 Q 890 440 855 452 Q 836 468 819 479 Q 801 491 783 513 Q 765 527 716 530 Q 691 527 673 515 Q 645 507 610 508 Q 587 511 568 512 Q 544 500 511 493 Q 484 479 461 475 Q 431 474 409 482 Q 385 466 360 458 Q 335 447 320 429 Q 309 409 321 389 Z";
-    const holes = [[436,405,48,19],[720,380,43,14],[856,400,43,15],[701,467,61,23]];
-    const holePath = holes.map(([x,y,rx,ry]) => `M ${x-rx} ${y} a ${rx} ${ry} 0 1 0 ${2*rx} 0 a ${rx} ${ry} 0 1 0 ${-2*rx} 0 Z`).join(" ");
-    const shape = new Path2D(path + " " + holePath);
+    const shape = new Path2D(path);
     const maskCanvas = document.createElement("canvas");
     maskCanvas.width = 1000; maskCanvas.height = 563;
     const mc = maskCanvas.getContext("2d");
@@ -33,8 +31,8 @@
     sm.filter = "blur(1.6px)"; sm.drawImage(maskCanvas,0,0);
 
     const vs = `attribute vec2 a; varying vec2 v; void main(){gl_Position=vec4(a,0.,1.);v=vec2(.30,.60)+vec2((a.x+1.)*.5,(1.-a.y)*.5)*vec2(.65,.36);}`;
-    const fs = `precision mediump float; varying vec2 v; uniform sampler2D dayArt; uniform sampler2D nightArt; uniform float nightMix; uniform sampler2D mask; uniform float time; uniform float strength; uniform float shine; uniform vec4 waves[20];
-vec3 artwork(vec2 uv){return mix(texture2D(dayArt,uv).rgb,texture2D(nightArt,uv).rgb,nightMix);}
+    const fs = `precision mediump float; varying vec2 v; uniform sampler2D dayArt; uniform sampler2D nightArt; uniform float nightMix; uniform sampler2D mask; uniform sampler2D fishArt; uniform float time; uniform float strength; uniform float shine; uniform vec4 waves[20];
+vec3 artwork(vec2 uv){vec3 base=mix(texture2D(dayArt,uv).rgb,texture2D(nightArt,uv).rgb,nightMix);vec4 fish=texture2D(fishArt,clamp((uv-vec2(.30,.60))/vec2(.65,.36),0.,1.));return mix(base,fish.rgb,fish.a);}
 void main(){float m=texture2D(mask,v).r;if(m<.015){gl_FragColor=vec4(0.);return;}
 vec2 p=v*vec2(1000.,563.);vec2 off=vec2(0.);float spec=0.;float shade=0.;
 // Gentle ambient movement of the existing painted water.
@@ -44,7 +42,7 @@ for(int i=0;i<20;i++){vec4 w=waves[i];if(w.w<=0.)continue;float age=w.z;vec2 d=(
 float direction=max(0.,dot(n,normalize(vec2(-.68,-.73))));float breakup=.55+.45*sin(p.x*.13+p.y*.26+time*4.+float(i)*1.8);float crest=pow(max(0.,slope),2.0);spec+=crest*pow(direction,.85)*breakup;shade+=max(0.,-slope)*.025;}
 vec2 uv=v+off*strength/vec2(1000.,563.)*m;uv=clamp(uv,vec2(.001),vec2(.999));float safe=texture2D(mask,uv).r;vec3 refracted=artwork(mix(v,uv,smoothstep(.15,.85,safe)));
 vec3 water=refracted*(1.-min(shade,.12)*strength)+vec3(.68,.88,.83)*min(spec*.13*shine,.21);gl_FragColor=vec4(water,m);}`;
-    let gl, program, loc = {}, ready = false, frameId = 0;
+    let gl, program, fishTexture, loc = {}, ready = false, frameId = 0;
     let waves = [], clock = 0, lastFrame = 0, last = null, held = null;
     const pointers = new Set();
     let lastWidth = 0, lastHeight = 0;
@@ -105,6 +103,12 @@ vec3 water=refracted*(1.-min(shade,.12)*strength)+vec3(.68,.88,.83)*min(spec*.13
         if (!ready || !resize()) return;
         const nightOpacity = parseFloat(getComputedStyle(background,"::before").opacity);
         const night = Number.isFinite(nightOpacity) ? nightOpacity : Number(document.documentElement.classList.contains("night-mode"));
+        // Composite the animated fish BEFORE refraction so the same water waves bend them.
+        gl.activeTexture(gl.TEXTURE3);
+        gl.bindTexture(gl.TEXTURE_2D,fishTexture);
+        if(window.forestFishCanvas) {
+            gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,gl.RGBA,gl.UNSIGNED_BYTE,window.forestFishCanvas);
+        }
         waveData.fill(0);
         waves.forEach((w,i) => waveData.set([w.x,w.y,clock-w.t,w.a],i*4));
         gl.uniform4fv(loc["waves[0]"],waveData);
@@ -125,6 +129,8 @@ vec3 water=refracted*(1.-min(shade,.12)*strength)+vec3(.68,.88,.83)*min(spec*.13
     function resume() {
         const show = ready && !motion.matches;
         canvas.style.visibility = show ? "visible" : "hidden";
+        window.forestPondFishComposited = show;
+        if(window.forestFishCanvas) window.forestFishCanvas.style.visibility = show ? "hidden" : "visible";
         if (frameId) cancelAnimationFrame(frameId);
         frameId=0; lastFrame=0;
         if (show && !document.hidden) frameId=requestAnimationFrame(tick);
@@ -142,6 +148,9 @@ vec3 water=refracted*(1.-min(shade,.12)*strength)+vec3(.68,.88,.83)*min(spec*.13
         if (!p || !ready || motion.matches || !mc.isPointInPath(shape,p.x,p.y,"evenodd")) return;
         waves.push({...p,a,t:clock}); if(waves.length>MAX)waves.shift();
     }
+    // Shared world coordinates for floating objects (1000 x 563).
+    window.forestPondContains = (x, y) => mc.isPointInPath(shape, x, y, "evenodd");
+    window.forestPondRipple = (x, y, strength = 0.85) => emit({x,y}, strength);
     const controls = "a, button, summary, details, input, textarea, select, [role='button']";
     viewport.addEventListener("pointerdown",e=>{
         if (e.button!==0 || !e.target.closest("#enchanted-forest")) return;
@@ -184,8 +193,11 @@ vec3 water=refracted*(1.-min(shade,.12)*strength)+vec3(.68,.88,.83)*min(spec*.13
             gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
             const a=gl.getAttribLocation(program,"a");gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
             texture(0,fitTexture(day));texture(1,fitTexture(night));texture(2,softMask);
-            for(const n of ["dayArt","nightArt","mask","time","strength","shine","nightMix","waves[0]"])loc[n]=gl.getUniformLocation(program,n);
-            gl.uniform1i(loc.dayArt,0);gl.uniform1i(loc.nightArt,1);gl.uniform1i(loc.mask,2);
+            const emptyFish = document.createElement("canvas");
+            emptyFish.width=650; emptyFish.height=203;
+            fishTexture=texture(3,emptyFish);
+            for(const n of ["dayArt","nightArt","mask","fishArt","time","strength","shine","nightMix","waves[0]"])loc[n]=gl.getUniformLocation(program,n);
+            gl.uniform1i(loc.dayArt,0);gl.uniform1i(loc.nightArt,1);gl.uniform1i(loc.mask,2);gl.uniform1i(loc.fishArt,3);
             lastWidth=lastHeight=0;ready=true;waves=[];resume();
         } catch(e){ready=false;resume();console.warn("Living pond: static forest fallback",e);}
     }

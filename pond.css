@@ -18,3 +18,21 @@
 @media (prefers-reduced-motion: reduce) {
     #living-pond { display: none; }
 }
+.pond-lily {
+  position: absolute;
+  opacity: 1;
+  mix-blend-mode: normal;
+  filter: saturate(1.25) brightness(1.05) contrast(1.05);
+  transform-origin: center center;
+  will-change: transform, filter;
+}
+
+.pond-lily img {
+  display: block;
+  width: 100%;
+  height: auto;
+  opacity: 1;
+  mix-blend-mode: normal;
+  filter: inherit;
+  pointer-events: none;
+}
