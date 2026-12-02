@@ -1,0 +1,60 @@
+/* Local foliage and sign movement, in the forest's own coordinate system. */
+#forest-breeze {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 65%;
+    display: block;
+    z-index: 2; /* above night artwork; inserted before the stars */
+    pointer-events: none;
+    user-select: none;
+    visibility: hidden;
+}
+@media (prefers-reduced-motion: reduce) {
+    #forest-breeze { display: none; }
+}
+
+/* Lightweight alternative when WebGL is not available. */
+#forest-breeze-fallback {
+    position: absolute; inset: 0; z-index: 2;
+    pointer-events: none; user-select: none; overflow: hidden;
+}
+#forest-breeze-fallback .breeze-patch {
+    position: absolute; overflow: hidden;
+    -webkit-mask-image: radial-gradient(ellipse closest-side, black 10%, rgba(0,0,0,.9) 40%, transparent 100%);
+    mask-image: radial-gradient(ellipse closest-side, black 10%, rgba(0,0,0,.9) 40%, transparent 100%);
+}
+#forest-breeze-fallback .breeze-moving-art,
+#forest-breeze-fallback .breeze-copy { position: absolute; inset: 0; }
+#forest-breeze-fallback .breeze-copy { background-repeat: no-repeat; }
+#forest-breeze-fallback .breeze-night { opacity: 0; transition: opacity 5s ease-in-out; }
+.night-mode #forest-breeze-fallback .breeze-night { opacity: 1; }
+#forest-breeze-fallback .breeze-moving-art {
+    animation: breeze-leaf-motion var(--breeze-period) ease-in-out var(--breeze-delay) infinite;
+}
+#forest-breeze-fallback .breeze-sign {
+    -webkit-mask-image: radial-gradient(ellipse closest-side, black 54%, rgba(0,0,0,.93) 72%, transparent 100%);
+    mask-image: radial-gradient(ellipse closest-side, black 54%, rgba(0,0,0,.93) 72%, transparent 100%);
+}
+#forest-breeze-fallback .breeze-sign .breeze-moving-art {
+    transform-origin: 36% 50%;
+    animation-name: breeze-board-motion;
+}
+@keyframes breeze-leaf-motion {
+    0%,100% { transform: translate(0,0); }
+    24% { transform: translate(var(--breeze-x),var(--breeze-y)); }
+    49% { transform: translate(calc(var(--breeze-x) * -.35),calc(var(--breeze-y) * -.5)); }
+    76% { transform: translate(calc(var(--breeze-x) * -.8),calc(var(--breeze-y) * .3)); }
+}
+@keyframes breeze-board-motion {
+    0%,100% { transform: rotate(0deg); }
+    27% { transform: rotate(var(--breeze-angle)); }
+    48% { transform: rotate(calc(var(--breeze-angle) * -.3)); }
+    73% { transform: rotate(calc(var(--breeze-angle) * -.8)); }
+}
+#forest-breeze-fallback.is-paused .breeze-moving-art { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { #forest-breeze-fallback { display: none; } }
+@supports not ((mask-image: radial-gradient(black, transparent)) or (-webkit-mask-image: radial-gradient(black, transparent))) {
+    #forest-breeze-fallback { display: none; }
+}

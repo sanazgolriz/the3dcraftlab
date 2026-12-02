@@ -15,9 +15,12 @@
     const sun = document.createElement('div');
     sun.id = 'forest-sunlight';
     sun.setAttribute('aria-hidden','true');
+    // Match the image actually used by the world, even if its filename changes.
+    const dayImage = getComputedStyle(background).backgroundImage;
+    if (dayImage && dayImage !== 'none') sun.style.setProperty('--sun-day-image', dayImage);
     sun.style.setProperty('--sun-strength', Math.max(0, Math.min(1,SUNLIGHT_INTENSITY)));
-    sun.style.setProperty('--sun-period-a', `${9/Math.max(.05,SUNLIGHT_SPEED)}s`);
-    sun.style.setProperty('--sun-period-b', `${13/Math.max(.05,SUNLIGHT_SPEED)}s`);
+    sun.style.setProperty('--sun-period-a', `${7.4/Math.max(.05,SUNLIGHT_SPEED)}s`);
+    sun.style.setProperty('--sun-period-b', `${10.9/Math.max(.05,SUNLIGHT_SPEED)}s`);
     for (const name of ['a','b']) {
         const ray = document.createElement('div');
         ray.className = `forest-sun-ray ray-${name}`;
