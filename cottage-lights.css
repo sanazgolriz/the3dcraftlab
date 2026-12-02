@@ -1,0 +1,58 @@
+/* Independently flickering lights, aligned to the existing forest world. */
+#cottage-night-lights {
+    position: absolute;
+    inset: 0;
+    z-index: 3; /* above night artwork, within the existing background stack */
+    pointer-events: none;
+    user-select: none;
+    overflow: hidden;
+    opacity: 0;
+    transition: opacity 5s ease-in-out;
+    --cottage-night-image: url('assets/backgrounds/night-forest-expanded.png');
+}
+.night-mode #cottage-night-lights { opacity: 1; }
+#cottage-night-lights .cottage-light {
+    position: absolute;
+    background-image: var(--cottage-night-image);
+    background-repeat: no-repeat;
+    /* Size and offset are assigned as percentages of the original artwork. */
+    pointer-events: none;
+    filter: brightness(1);
+    -webkit-mask-image: radial-gradient(ellipse closest-side, #000 0%, #000 36%, rgba(0,0,0,.75) 57%, rgba(0,0,0,.30) 79%, transparent 100%);
+    mask-image: radial-gradient(ellipse closest-side, #000 0%, #000 36%, rgba(0,0,0,.75) 57%, rgba(0,0,0,.30) 79%, transparent 100%);
+    animation: cottage-lantern-flicker var(--light-period,4s) linear var(--light-delay,0s) infinite;
+}
+#cottage-night-lights .cottage-light.window {
+    -webkit-mask-image: radial-gradient(ellipse closest-side, #000 0%, #000 55%, rgba(0,0,0,.8) 73%, transparent 100%);
+    mask-image: radial-gradient(ellipse closest-side, #000 0%, #000 55%, rgba(0,0,0,.8) 73%, transparent 100%);
+    animation-name: cottage-window-flicker;
+    animation-timing-function: ease-in-out;
+}
+@keyframes cottage-lantern-flicker {
+    0%, 100% { filter: brightness(1); }
+    12% { filter: brightness(var(--warm)); }
+    22% { filter: brightness(var(--soft-dim)); }
+    32% { filter: brightness(var(--bright)); }
+    43% { filter: brightness(1); }
+    52% { filter: brightness(var(--dim)); }
+    63% { filter: brightness(var(--warm)); }
+    73% { filter: brightness(var(--soft-dim)); }
+    86% { filter: brightness(var(--bright)); }
+    94% { filter: brightness(var(--warm)); }
+}
+@keyframes cottage-window-flicker {
+    0%, 100% { filter: brightness(1); }
+    17% { filter: brightness(var(--warm)); }
+    37% { filter: brightness(var(--soft-dim)); }
+    53% { filter: brightness(var(--bright)); }
+    72% { filter: brightness(var(--dim)); }
+    90% { filter: brightness(var(--warm)); }
+}
+html:not(.night-mode) #cottage-night-lights .cottage-light,
+#cottage-night-lights.is-paused .cottage-light { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+    #cottage-night-lights { display: none; }
+}
+@supports not ((mask-image: radial-gradient(black, transparent)) or (-webkit-mask-image: radial-gradient(black, transparent))) {
+    #cottage-night-lights { display: none; }
+}
